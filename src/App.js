@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import Preloader from "../src/components/Pre";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -53,6 +54,7 @@ function App() {
         <AnimatedRoutes />
         <Footer />
       </motion.div>
+      <Analytics />
     </Router>
   );
 }
