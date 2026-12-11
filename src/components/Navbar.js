@@ -15,10 +15,13 @@ import {
 
 import { CgFileDocument } from "react-icons/cg";
 import { ImBlog } from "react-icons/im";
+import { FaMoon, FaSun } from "react-icons/fa";
+import useTheme from "../hooks/useTheme";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
+  const { isAmoled, toggleTheme } = useTheme();
 
   function scrollHandler() {
     if (window.scrollY >= 20) {
@@ -108,6 +111,23 @@ function NavBar() {
               >
                 <AiOutlineMail style={{ marginBottom: "2px" }} /> Contact
               </Nav.Link>
+            </Nav.Item>
+            <Nav.Item className="d-flex align-items-center">
+              <button
+                type="button"
+                className={`theme-toggle${isAmoled ? " is-on" : ""}`}
+                onClick={toggleTheme}
+                role="switch"
+                aria-checked={isAmoled}
+                title={isAmoled ? "Switch to default theme" : "Switch to AMOLED black theme"}
+              >
+                <span className="theme-toggle-track">
+                  <span className="theme-toggle-thumb">
+                    {isAmoled ? <FaMoon /> : <FaSun />}
+                  </span>
+                </span>
+                <span>AMOLED</span>
+              </button>
             </Nav.Item>
           </Nav>
         </Navbar.Collapse>

@@ -1,6 +1,7 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ScrollReveal from "../animations/ScrollReveal";
+import DataFlowDiagrams from "./DataFlowDiagrams";
 
 /**
  * Static timeline data for career entries.
@@ -11,6 +12,7 @@ const timelineData = [
     id: "1",
     role: "AI/ML Engineer",
     company: "Oneture Technologies Pvt. Ltd.",
+    showDataFlows: true,
     startDate: "Aug 2025",
     endDate: null,
     description:
@@ -127,6 +129,7 @@ function CareerTimeline({ entries = timelineData }) {
                     <p className="career-timeline-description">
                       {truncateDescription(entry.description, 600)}
                     </p>
+                    {entry.showDataFlows && <DataFlowDiagrams />}
                   </div>
                 </div>
               </ScrollReveal>

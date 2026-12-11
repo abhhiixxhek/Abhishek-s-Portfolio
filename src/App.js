@@ -9,6 +9,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import AnimatedRoutes from "./components/animations/AnimatedRoutes";
 import "./style.css";
 import "./App.css";
+import "./amoled.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 function App() {
